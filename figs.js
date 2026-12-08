@@ -184,7 +184,7 @@ var FIGS = (function () {
       s += t(270, 76, '→ 정삼각형, ∠COE = 60°', { b: 1, c: C.blue, size: 15, ans: 1 });
       s += t(270, 118, 'D 에서 똑같이 재면', { b: 1, c: C.orange, size: 15 });
       s += t(270, 144, '∠DOF = 60° → ∠COF = 30°', { b: 1, c: C.orange, size: 15, ans: 1 });
-      return F.svg(480, 262, s);
+      return F.svg(480, 272, s);   /* 아래 「C」 글자가 잘려 높이 +10 (12-08 검수) */
     } },
 
   /* ─────────── 정육각형 ─────────── */
