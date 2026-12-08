@@ -49,6 +49,7 @@
   .segBtn:hover{border-color:var(--link)}
   .segBtn[aria-pressed="true"]{background:var(--link);color:#ffffff;border-color:var(--link)}
   .segBtn .ok{color:var(--correct)}
+  .segBtn[aria-pressed="true"] .ok{color:#fff}   /* 고른 단추(파랑 바탕) 안 초록 ✓ 는 대비 1.5 — 흰색으로 (12-09 검수) */
 
   .btn{border:none;border-radius:10px;background:var(--accent);color:#ffffff;font-weight:800;
        font-size:.95rem;padding:13px 20px;cursor:pointer;min-height:50px;font-family:inherit}
@@ -587,13 +588,29 @@ const STYLE={
   dim  :{s:"#b9c4cf",w:1.1,d:null}
 };
 let VIEW={sx:1,ox:0,oy:0};
-function setup(cv){
+/* 그림 범위 — 400×250 틀보다 큰 작도(세 점을 지나는 원 아래 · 타원 큰 원 위아래)가 캔버스 밖으로 잘렸다(12-09 검수).
+   원·호·타원·점이 닿는 범위로 틀을 넓힌다(좁히지는 않는다 — 나머지 작도는 예전 크기 그대로). */
+const BBOX={};
+function bboxOf(key){
+  if(BBOX[key]) return BBOX[key];
+  let x0=0,y0=0,x1=VW,y1=VH;
+  const g=(x,y)=>{if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;};
+  ((CONS[key]||{}).steps||[]).forEach(s=>(s.d||[]).forEach(o=>{
+    if(o.k==="C"){g(o.c[0]-o.r,o.c[1]-o.r);g(o.c[0]+o.r,o.c[1]+o.r);}
+    else if(o.k==="A"){let d=o.a1-o.a0;while(d<0)d+=2*Math.PI;for(let t=0;t<=24;t++){const a=o.a0+d*t/24;g(o.c[0]+o.r*Math.cos(a),o.c[1]+o.r*Math.sin(a));}}
+    else if(o.k==="E"){g(o.c[0]-o.a,o.c[1]-o.b);g(o.c[0]+o.a,o.c[1]+o.b);}
+    else if(o.k==="P"){g(o.p[0]-6,o.p[1]-(o.lab?22:6));g(o.p[0]+6,o.p[1]+6);}
+  }));
+  return BBOX[key]={x0,y0,x1,y1};
+}
+function setup(cv,key){
   const dpr=window.devicePixelRatio||1;
   const w=cv.clientWidth||600, h=parseFloat(getComputedStyle(cv).height)||260;
   cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
   const g=cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
-  const s=Math.min(w/VW,h/VH)*0.94;
-  const v={sx:s, ox:(w-VW*s)/2, oy:(h-VH*s)/2};
+  const B=key?bboxOf(key):{x0:0,y0:0,x1:VW,y1:VH}, bw=B.x1-B.x0, bh=B.y1-B.y0;
+  const s=Math.min(w/bw,h/bh)*0.94;
+  const v={sx:s, ox:(w-bw*s)/2-B.x0*s, oy:(h-bh*s)/2-B.y0*s};
   return {g,w,h,v};
 }
 const TX=(p,v)=>[p[0]*v.sx+v.ox, p[1]*v.sx+v.oy];
@@ -621,7 +638,7 @@ function drawPrims(g,v,list,fade){
 }
 function drawCons(cv,key,upto,opt){
   opt=opt||{};
-  const {g,w,h,v}=setup(cv); VIEW=v;
+  const {g,w,h,v}=setup(cv,key); VIEW=v;
   const C=CONS[key];
   for(let i=0;i<=upto && i<C.steps.length;i++)
     drawPrims(g,v,C.steps[i].d, opt.fadePast && i<upto);
