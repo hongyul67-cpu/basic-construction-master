@@ -139,6 +139,7 @@
     <button class="tab" id="tabCompass" aria-pressed="false">도전 ① 컴퍼스 놓기</button>
     <button class="tab" id="tabOrder" aria-pressed="false">도전 ② 다음 단계</button>
     <button class="tab" id="tabName" aria-pressed="false">도전 ③ 무슨 작도?</button>
+    <button class="tab arcade" id="tabArcade" type="button">⚡ 아케이드</button>
     <button class="tab" id="tabExam" aria-pressed="false">🎯 종합시험</button>
   </div>
 
@@ -282,6 +283,8 @@
 })();
 </script>
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
+<!-- 아케이드(60초 러시·서바이벌·스피드런) — 공용 게임 틀, 문제는 아래 GEN 을 그대로 쓴다 -->
+<script src="https://hongyul67-cpu.github.io/links/arcade.js"></script>
 <!-- 그림 — 그리는 도구(fig.js)는 links 의 공용 파일, 그림 모음(figs.js)은 이 저장소 것. lesson.js 보다 먼저 -->
 <script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
 <script src="figs.js"></script>
@@ -1030,6 +1033,34 @@ window.addEventListener("resize",()=>{
   else if(quiz&&quiz.q&&!quiz.q.noPic)
     drawCons(qCv,quiz.q.key,quiz.q.upto,{cands:quiz.q.kind==="canvas"?quiz.q.cands:null,picked:quiz.sel});
 });
+
+/* ================= ⚡ 아케이드 =================
+   도전·종합시험과 같은 문제 생성기(GEN)를 공용 arcade.js 에 넘긴다.
+   보기를 누르는 순간 채점(1회) · 해설은 끝난 뒤 「틀린 문제 다시 보기」에서만 보인다. */
+function arcadeQ(){
+  let q; for(let i=0;i<8;i++){ q=GEN.exam(); if(q.kind==="text") break; }
+  if(q.kind!=="text") q=qName();
+  const key=q.key, upto=q.upto;
+  return {prompt:q.prompt, opts:q.opts, answer:q.answer, explain:q.explain,
+          draw:q.noPic?null:(cv=>drawCons(cv,key,upto,{}))};
+}
+el("tabArcade").onclick=()=>{
+  if(!window.Arcade){ alert("아케이드를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요."); return; }
+  Arcade.open({
+    id:"basic-construction-master", title:"기본도법 아케이드", sub:"기본도법 마스터", lead:"작도 순서·도법 이름·개념이 섞여 나와요. 그림을 보고 바로 맞혀 보세요.",
+    gen:arcadeQ,
+    onEnd:(r,foot)=>{
+      if(window.RankKit) RankKit.award(r.pct, "기본도법 — 아케이드");
+      if(window.ResultCollector){
+        const a=document.createElement("div"); foot.appendChild(a);
+        rcAttach(a, ()=>({score:r.pct, correct:r.correct, total:r.answered,
+                          wrong:r.wrong.map((w,i)=>(i+1)+"번 "+rcShort(w.mine,16)+"→"+rcShort(w.answer,16)),
+                          durationSec:r.sec}),
+                 {mode:"기본도법 — 아케이드"+" "+r.modeName, extra:["작도 순서 순발력", r.modeName+" "+r.grade+"등급"]});
+      }
+    }
+  });
+};
 
 renderSeg(); renderCons();
 })();
