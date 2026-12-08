@@ -23,12 +23,13 @@
 
 var VW = 400, VH = 250;
 
-/* 어두운 화면용 색 — 배우기의 STYLE 과 뜻이 같다 */
+/* 배우기의 STYLE 과 같은 색 — 12-09 검수: 어두운 칠판용 옅은 색(#9fb6d1 · #cfdcee …)이 남아
+   흰 칠판에서 주어진 선분 AB 와 글자가 거의 안 보였다 → 배우기 화면과 같은 진한 색으로 */
 var ST = {
-  given: {s:'#9fb6d1', w:2.4, d:null},
-  aux:   {s:'#68839e', w:1.3, d:'5 4'},
-  act:   {s:'#f0a35a', w:2.2, d:null},
-  res:   {s:'#4ade80', w:3.0, d:null}
+  given: {s:'#1c3247', w:2.4, d:null},
+  aux:   {s:'#64748b', w:1.3, d:'5 4'},
+  act:   {s:'#c1622a', w:2.2, d:null},
+  res:   {s:'#1a7f3c', w:3.0, d:null}
 };
 function sty(k) { return ST[k === 'pt' ? 'act' : k] || ST.aux; }
 function attr(o) {
@@ -57,7 +58,7 @@ function prim(o) {
   if (o.k === 'E') return '<ellipse cx="' + o.c[0] + '" cy="' + o.c[1] + '" rx="' + o.a +
                           '" ry="' + o.b + '" ' + attr(o) + '/>';
   if (o.k === 'P') {
-    var col = o.st === 'given' ? '#cfdcee' : (o.st === 'res' ? '#4ade80' : '#f0a35a');
+    var col = o.st === 'given' ? '#1c3247' : (o.st === 'res' ? '#1a7f3c' : '#c1622a');
     return '<circle cx="' + o.p[0] + '" cy="' + o.p[1] + '" r="' + (o.lab ? 4.2 : 3) +
            '" fill="' + col + '"/>' +
            (o.lab ? '<text x="' + o.p[0] + '" y="' + (o.p[1] - 9) + '" text-anchor="middle" ' +
@@ -73,9 +74,23 @@ function draw(spec) {
   var K = C[key];
   if (!K) return '';
   var out = '';
+  /* 그림 범위 — 400×250 고정 틀이면 큰 원(타원 동심원법 · 원에 내접 …)의 위아래가 잘렸다(12-09 검수).
+     그린 것 전부를 재어 틀을 넓힌다(좁히지는 않는다). */
+  var x0 = 0, y0 = 0, x1 = VW, y1 = VH;
+  function grow(x, y) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   for (var i = 0; i <= upto && i < K.steps.length; i++)
-    (K.steps[i].d || []).forEach(function (o) { out += prim(o); });
-  return '<svg viewBox="-8 -8 ' + (VW + 16) + ' ' + (VH + 16) + '" style="max-height:34vh">' +
+    (K.steps[i].d || []).forEach(function (o) {
+      out += prim(o);
+      if (o.k === 'L') { grow(o.a[0], o.a[1]); grow(o.b[0], o.b[1]); }
+      else if (o.k === 'C') { grow(o.c[0] - o.r, o.c[1] - o.r); grow(o.c[0] + o.r, o.c[1] + o.r); }
+      else if (o.k === 'A') { var d = o.a1 - o.a0; while (d < 0) d += Math.PI * 2;
+        for (var t = 0; t <= 24; t++) { var q = pol(o.c, o.r, o.a0 + d * t / 24); grow(q[0], q[1]); } }
+      else if (o.k === 'E') { grow(o.c[0] - o.a, o.c[1] - o.b); grow(o.c[0] + o.a, o.c[1] + o.b); }
+      else if (o.k === 'P') { grow(o.p[0] - 8, o.p[1] - (o.lab ? 24 : 5)); grow(o.p[0] + 8, o.p[1] + 5); }
+    });
+  x0 -= 8; y0 -= 8; x1 += 8; y1 += 8;
+  /* 높이는 공용 틀(.bp-fig svg)에 맡긴다 — 글자에 박은 34vh 가 이겨서 칸이 줄 때 원 아래가 잘렸다(12-09 검수) */
+  return '<svg viewBox="' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + (x1 - x0).toFixed(1) + ' ' + (y1 - y0).toFixed(1) + '">' +
          out + '</svg>';
 }
 
