@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>평면 부품의 기준선과 작도 순서 · 작도와 투상</title><style>:root{--accent:#17615a}:root{--ink:#172d36;--line:#b4c4c8}*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:1rem/1.65 "맑은 고딕",system-ui,sans-serif}main{max-width:54rem;margin:auto;padding:1rem}header,section{border:1px solid var(--line);border-radius:.8rem;background:white;padding:clamp(1rem,3vw,1.7rem);margin-bottom:1rem}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(1.6rem,4vw,2.4rem)}h2{font-size:1.4rem}h3{font-size:1.08rem}a{color:var(--accent)}nav,.controls,.student{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}nav a,button{font:inherit;font-weight:650;background:white;color:var(--accent);border:1px solid var(--accent);border-radius:.45rem;padding:.4rem .7rem;cursor:pointer}button[type=submit]{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:default}.slide,.source{background:#f0f5f5;padding:1rem;margin:.55rem 0 1rem;border-left:4px solid var(--accent)}.source p:last-child{margin-bottom:0}table{border-collapse:collapse;width:100%;margin:.3rem 0 .6rem}td,th{border:1px solid var(--line);padding:.18rem .4rem;text-align:left}caption{text-align:left;font-size:.88em}.student label{flex:1 1 6rem;min-width:0}label{display:block;font-weight:bold;margin:.6rem 0}label small{display:block;font-weight:normal}input,textarea{width:100%;max-width:100%;font:inherit;padding:.42rem;border:1px solid #80959a;border-radius:.35rem}textarea{display:block;min-height:4rem;resize:vertical}.paper{display:none}.sheet-list{padding-left:1.55rem}.sheet-list li{margin:.45rem 0}.course{font-weight:bold;color:var(--accent)}@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:white;font-size:9.5pt;line-height:1.3}main{padding:0}header,#slides,#assignment,button,.screen{display:none!important}#worksheet{border:0;margin:0;padding:0}.paper{display:block}.source{padding:2.5mm;margin:2mm 0 3mm;border:1px solid #8f9fa2}.source h3{font-size:10pt}h2{font-size:16pt}.sheet-list{margin:2mm 0}.sheet-list li{margin:1mm 0;break-inside:avoid}.sheet-list li:after{content:'';display:block;height:10mm;border-bottom:1px solid #819293}.source p{margin:1mm 0}td,th{padding:1mm}h3{margin:1mm 0}}
+#filled{display:none}@media print{body.filled-mode #worksheet{display:none}body.filled-mode #filled{display:block;border:0;padding:0}#filled dl{margin:0}#filled dt{font-weight:bold;color:var(--accent);border-bottom:1px solid #aaa;margin-top:2mm}#filled dd{margin:.8mm 0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}#filled p{margin-bottom:2mm}}#experiment .bench{border:1px solid var(--line);padding:.8rem;margin-top:.7rem;background:#f0f5f8}#experiment select{font:inherit;padding:.4rem}button[aria-pressed=true]{background:#174d73;color:white}#experiment output{display:block;font-weight:bold;margin:.5rem 0}#experiment input{max-width:10rem}.grid-cells td,.grid-cells th{text-align:center}.grid-cells td{min-width:2rem}.grid-cells caption{margin:.5rem 0}.worksheet-lines li:after{height:8mm}@media print{#experiment{display:none!important}.grid-cells td{height:7mm}.sheet-list li:after{height:7mm}}.trace-route{display:grid;gap:.4rem;background:#eff5f8;padding:.8rem;border-left:4px solid var(--accent)}.trace-route b{color:var(--accent)}.grid-cells .diff{font-weight:bold;color:#8d410e}.bench input{max-width:6rem!important}#experiment fieldset{min-width:0;margin:1rem 0;padding:1rem;border:1px solid var(--line)}#experiment legend{font-weight:bold}#experiment table{table-layout:fixed}#experiment td,#experiment th{overflow-wrap:anywhere}.small-note{font-size:.91rem}.sheet-list li:after{height:7mm}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.8rem}.plans figure{margin:0;min-width:0}.plans figcaption{font-weight:700}.plans svg{width:100%;height:auto;background:#fafcfc;border:1px solid #aabbba}.plans .part{fill:#dae4e3;stroke:#273f43;stroke-width:2}.plans .center{stroke:#50656a;stroke-dasharray:7 3 2 3;stroke-width:1.5}.plans .extension{stroke:#65777a;stroke-width:1.2}.plans .dim{stroke:#213e44;stroke-width:1.5}.plans text{fill:#13353c;font-size:16px;font-family:system-ui,sans-serif;text-anchor:middle}.plans .code{font-size:15px;font-weight:700}.target.selected text{fill:#9c3504}.target.selected .feature{stroke:#ad4c19;stroke-width:4}.plans .feature{stroke:#286458;stroke-width:2}.parts-controls{display:flex;flex-wrap:wrap;gap:.4rem}.parts-controls button[aria-pressed=true]{background:var(--accent);color:#fff}.measure{border-left:3px solid var(--accent);padding:.3rem .8rem;margin:.7rem 0}.measure .controls label{max-width:10rem;margin:.15rem 0}.measure select,.measure input{max-width:100%;font:inherit}.slide aside{background:white;border:1px solid #b4c4c8;padding:.45rem .65rem}.prompt{margin-top:.45rem}.diagram-note{font-size:.9rem}.sheet-list li:after{height:6mm}@media print{.plans{grid-template-columns:1fr 1fr;gap:3mm}.plans svg{max-height:45mm}.plans figcaption{font-size:9pt}.diagram-note{font-size:8pt}.sheet-list li:after{height:6mm}}#experiment .target{cursor:pointer}#experiment .target:hover text{text-decoration:underline}@media print{#worksheet{font-size:10.5pt;line-height:1.38}#worksheet td,#worksheet th{height:7mm}#worksheet .sheet-list li{margin:2mm 0}#worksheet .sheet-list li:after{height:16mm;border-bottom:1px solid #819293;background:linear-gradient(to bottom,transparent 48%,#c1cbcd 49%,transparent 51%)}}.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.5rem}.station{border:1px solid #acc6c0;padding:.6rem;background:#f5faf8}.station b{display:block;color:#185b54}.station label{margin:.35rem 0}.station select,select{max-width:100%;font:inherit}.trace{display:block;margin:.5rem 0;font-weight:600}.compact th,.compact td{font-size:.9rem;padding:.25rem .35rem}.compact{table-layout:fixed}.compact th:first-child{width:32%}.small{font-size:.92rem}@media print{.compact th,.compact td{font-size:9.5pt}.stations{grid-template-columns:1fr 1fr}.station{padding:1mm 2mm}.sheet-list li:after{height:13mm}#worksheet td,#worksheet th{height:6mm}}.diagram{display:block;width:100%;max-width:27rem;height:auto;background:#fbfcff;border:1px solid #b7c5cb;margin:.45rem 0}.diagram text{font:13px system-ui;fill:#142d36}.diagram .base{fill:none;stroke:#253f4b;stroke-width:2}.diagram .aux{fill:none;stroke:#627f89;stroke-width:1.4;stroke-dasharray:5 3}.diagram .draw{fill:none;stroke:#9c361c;stroke-width:3}.diagram .dot{fill:#153f52}.twosketch{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.twosketch svg{width:100%;max-height:38mm}.options{display:flex;flex-wrap:wrap;gap:.6rem}.options label{min-width:6rem}#result{font-weight:bold}@media print{.diagram .draw{stroke:#222}.twosketch{grid-template-columns:1fr 1fr}#worksheet .sheet-list li:after{height:14mm}}</style></head>
+
+
+
+
+
+
+<body><main><header><a href="index.html">기본도법 홈</a><p class="course">작도와 투상 · 기존 1~3차시 · 학기 1~4주</p><h1>기본 도법으로 평면 형상 작도하기</h1><p>자와 컴퍼스의 기준점을 정하고 두 이등분선을 작도하세요. 지그 표찰의 윤곽을 다시 그릴 수 있도록 시작점·방향·순서를 짝에게 전달합니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#experiment">작도 실험</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header><section id="slides"><h2>설명 슬라이드</h2>
+<article class="slide"><h3>1차시 · 1주 | 같은 거리를 만드는 두 원호</h3><p>선분 AB는 40 mm입니다. 컴퍼스를 한 번 벌려 같은 반지름으로 A와 B에서 원호를 그리세요. 두 교점은 각 끝점에서 같은 거리에 있습니다. 두 교점을 이은 선은 AB의 중점을 직각으로 지납니다.</p><aside>실험 순서　15 mm → 20 mm → 25 mm. 교점이 둘이 되려면 어느 길이보다 커야 하나요?</aside></article>
+<article class="slide"><h3>1차시 · 2주 | 각의 양쪽 출발점 맞추기</h3><p>직각의 꼭짓점 O에서 같은 거리의 점 X·Y를 두 변 위에 잡습니다. X와 Y에서 같은 반지름으로 그은 원호가 안쪽에서 만나는 점 T를 찾으세요. O와 T를 연결하면 두 각이 같습니다.</p><aside>X와 Y부터 설명했을 때 짝이 그 두 점을 어디에 놓을지 알 수 있나요?</aside></article>
+<article class="slide"><h3>2차시 · 3주 | 기준선에서 윤곽 옮기기</h3><p>지그 표찰의 가로는 40 mm, 세로는 20 mm입니다. 수평 기준선 위에 시작점 P를 정합니다. P에서 오른쪽으로 폭을 잡고 두 끝에서 기준선에 수직인 선을 긋습니다. 두 수선 위의 같은 높이를 이어 닫습니다.</p><aside>‘오른쪽’과 ‘위쪽’을 빼고 크기만 준다면 표찰이 놓인 곳도 같을까요?</aside></article>
+<article class="slide"><h3>3차시 · 4주 | 짝이 그대로 재현할 수 있는가</h3><p>짝의 메모에는 “40×20 직사각형을 그린다”만 남았습니다. 공통 기준 O에서 P를 얼마나 옮겼는지, 어느 방향으로 폭과 높이를 잴지 적어 다시 그려 보세요. 두 결과를 겹쳐 위치가 달라진 만큼을 확인합니다.</p><aside>검산　가로·세로가 같아도 위치와 기준선이 일치해야 같은 설계 위치입니다.</aside></article>
+<div class="controls"><button type="button" id="previous">이전 장</button><span id="position" aria-live="polite"></span><button type="button" id="next">다음 장</button></div></section>
+<section id="experiment"><h2>작도 실험</h2><fieldset><legend>1 · 수직이등분선</legend><p>AB=40 mm. 두 끝점에 같은 반지름을 적용해 교점 수가 달라지는지 관찰하세요.</p>
+<svg class="diagram" viewBox="0 0 360 250" role="img" aria-label="선분 AB의 두 끝점을 중심으로 한 같은 반지름의 원호"><line class="base" x1="100" y1="125" x2="260" y2="125"/><circle class="dot" cx="100" cy="125" r="3"/><text x="85" y="142">A</text><circle class="dot" cx="260" cy="125" r="3"/><text x="265" y="142">B</text><g id="circles"></g><g id="bisector"></g></svg>
+<label>원호 반지름 (mm) <select id="radius"><option value="">선택</option><option>15</option><option>20</option><option>25</option></select></label><button type="button" id="arcs">두 원호 그리기</button> <button type="button" id="join" disabled>두 교점 잇기</button><output id="distance" class="trace" aria-live="polite"></output></fieldset>
+<fieldset><legend>2 · 직각의 이등분선</legend><p>OX=OY=20 mm입니다. 두 원호의 중심과 최종 이등분선의 시작점을 골라 작도를 실행하세요.</p>
+<svg class="diagram" viewBox="0 0 200 180" role="img" aria-label="꼭짓점 O에서 같은 거리에 표시한 두 점 X와 Y"><line class="base" x1="45" y1="145" x2="178" y2="145"/><line class="base" x1="45" y1="145" x2="45" y2="20"/><circle class="dot" cx="45" cy="145" r="3"/><text x="33" y="162">O</text><circle class="dot" cx="125" cy="145" r="3"/><text x="129" y="162">X</text><circle class="dot" cx="45" cy="65" r="3"/><text x="31" y="58">Y</text><g id="angleMarks"></g></svg>
+<div class="options"><label>두 중심 <select id="centers"><option value="">선택</option><option>O와 X</option><option>X와 Y</option><option>O와 Y</option></select></label><label>선의 시작점 <select id="vertex"><option value="">선택</option><option>O</option><option>X</option><option>Y</option></select></label></div><button type="button" id="angleRun">작도 순서 시험</button><output id="angleOut" class="trace" aria-live="polite"></output></fieldset>
+<fieldset><legend>3 · 표찰 윤곽 재현</legend><p>제작 메모는 “O에서 오른쪽 10 mm인 P를 잡고, P에서 오른쪽 40 mm·위쪽 20 mm 표찰을 그린다”입니다. 점선은 O에서 그린 같은 크기의 윤곽입니다. 두 설정을 차례로 시험하세요.</p>
+<svg class="diagram" viewBox="0 0 260 140" role="img" aria-label="공통 원점 O에서 시작한 점선 윤곽과 학생이 정한 윤곽"><g id="outline"></g></svg>
+<label>시작점 P의 위치 <select id="offset"><option value="">선택</option><option>O에서 바로 시작</option><option>O에서 오른쪽 10 mm</option></select></label><button id="makeOutline" type="button">윤곽 그리기</button><output id="shapeOut" class="trace" aria-live="polite"></output></fieldset></section>
+<section id="worksheet"><p class="course">작도와 투상 · 1~3차시</p><h2>기준선이 있는 평면 형상도</h2><p class="paper">반 ______ 번호 ______ 이름 __________</p><p>모형 AB=40 mm, OX=OY=20 mm. 아래는 모식도입니다. 직접 길이를 잴 때는 빈 종이에 실제 치수로 새로 작도하세요.</p><div class="twosketch">
+<svg class="diagram" viewBox="45 65 275 125" role="img" aria-label="수직이등분선 작도 시작도"><line class="base" x1="100" y1="125" x2="260" y2="125"/><circle class="dot" cx="100" cy="125" r="3"/><text x="85" y="142">A</text><circle class="dot" cx="260" cy="125" r="3"/><text x="265" y="142">B</text></svg>
+<svg class="diagram" viewBox="0 0 200 180" role="img" aria-label="각 이등분선 작도 시작도"><line class="base" x1="45" y1="145" x2="178" y2="145"/><line class="base" x1="45" y1="145" x2="45" y2="20"/><circle class="dot" cx="45" cy="145" r="3"/><text x="33" y="162">O</text><circle class="dot" cx="125" cy="145" r="3"/><text x="129" y="162">X</text><circle class="dot" cx="45" cy="65" r="3"/><text x="31" y="58">Y</text></svg>
+</div>
+<table><caption>같은 반지름으로 그린 두 원호의 교점</caption><tr><th>반지름</th><td>15 mm</td><td>20 mm</td><td>25 mm</td></tr><tr><th>교점 수</th><td></td><td></td><td></td></tr></table><p>두 교점을 이은 뒤 AM ______ mm, MB ______ mm, AB와 이등분선이 이루는 각 ______°.</p><p>표찰 가로 40 mm·세로 20 mm. O에서 오른쪽 10 mm에 P를 표시하고 기준선 위에 윤곽을 그리세요.</p>
+<svg class="diagram" style="height:30mm" viewBox="0 0 260 125" role="img" aria-label="표찰을 표시할 빈 도면과 공통 원점"><line class="aux" x1="15" y1="95" x2="250" y2="95"/><circle class="dot" cx="25" cy="95" r="3"/><text x="29" y="112">O</text></svg>
+<ol class="sheet-list">
+<li><b>두 이등분선의 작도 근거</b>　두 원호가 두 점에서 만난 반지름, AM·MB 값을 적으세요. 각 이등분선에서는 X·Y를 어떻게 정하고 어느 두 점을 잇나요?</li>
+<li><b>기준선과 위치 비교</b>　표찰 시작점을 O에서 P로 바꾸자 폭·높이와 위치는 각각 어떻게 변했나요? 두 기준 사이 거리를 단위와 함께 적으세요.</li>
+<li><b>짝이 재현할 최종 순서</b>　짝의 “40×20 표찰” 메모에 빠진 단계를 고쳐 쓰세요. O·P의 관계에서 시작해 기준선·수선·평행선·닫힌 윤곽 순서를 설명하세요.</li>
+</ol><button id="print" type="button">빈 학습지 A4 인쇄</button></section><section id="assignment"><h2>파일 과제</h2><p>세 작도의 관찰 기록을 남기고 짝이 따라 그릴 최종 절차를 작성하세요.</p><form id="answer-form" data-tool="planeoutline" data-task="작도와 투상 1~3차시 · 작도 순서와 기준선"><div class="student"><label>반<input required name="cls" maxlength="40"></label><label>번호<input required name="num" maxlength="40"></label><label>이름<input required name="student" maxlength="40"></label></div>
+<label for="segment">두 이등분선의 작도 근거<small>두 원호가 두 점에서 만난 반지름, AM·MB 값을 적으세요. 각 이등분선에서는 X·Y를 어떻게 정하고 어느 두 점을 잇나요?</small></label><textarea id="segment" name="segment" data-label="두 이등분선의 작도 근거" maxlength="240" required></textarea>
+<label for="location">기준선과 위치 비교<small>표찰 시작점을 O에서 P로 바꾸자 폭·높이와 위치는 각각 어떻게 변했나요? 두 기준 사이 거리를 단위와 함께 적으세요.</small></label><textarea id="location" name="location" data-label="기준선과 위치 비교" maxlength="240" required></textarea>
+<label for="partner">짝이 재현할 최종 순서<small>짝의 “40×20 표찰” 메모에 빠진 단계를 고쳐 쓰세요. O·P의 관계에서 시작해 기준선·수선·평행선·닫힌 윤곽 순서를 설명하세요.</small></label><textarea id="partner" name="partner" data-label="짝이 재현할 최종 순서" maxlength="240" required></textarea>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>작도 순서와 기준선 · 작성본</h2><p></p><dl></dl></section></main><script>
+
+
+
+
+
+
+const slides=Array.from(document.querySelectorAll('.slide'));
+let current=0;
+function show(index){
+  current=index;
+  slides.forEach((slide,i)=>slide.hidden=i!==current);
+  document.getElementById('previous').disabled=current===0;
+  document.getElementById('next').disabled=current===slides.length-1;
+  document.getElementById('position').textContent=(current+1)+' / '+slides.length;
+}
+document.getElementById('previous').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+show(0);
+
+
+
+
+const el=id=>document.getElementById(id);
+const ns='http://www.w3.org/2000/svg';
+function shape(parent,name,attrs){const node=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);parent.append(node);return node}
+const hist=new Map(),outlines=new Set();let joined=false,angleRecord='';
+el('radius').onchange=()=>{el('join').disabled=true;el('distance').textContent='선택한 반지름으로 원호를 다시 그리세요.'};
+el('arcs').onclick=()=>{
+  const r=Number(el('radius').value);if(!r)return;
+  const n=r<20?0:r===20?1:2,layer=el('circles');layer.replaceChildren();el('bisector').replaceChildren();
+  for(const cx of [100,260])shape(layer,'circle',{cx,cy:125,r:r*4,class:'aux'});
+  if(n)for(const y of n===2?[65,185]:[125])shape(layer,'circle',{cx:180,cy:y,r:4,class:'dot'});
+  hist.set(r,n);el('join').disabled=n!==2;el('distance').textContent=r+' mm · 교점 '+n+'개';
+};
+el('join').onclick=()=>{el('bisector').replaceChildren();shape(el('bisector'),'line',{x1:180,y1:40,x2:180,y2:210,class:'draw'});shape(el('bisector'),'text',{x:185,y:119}).textContent='M';joined=true;el('distance').textContent='AM=20 mm · MB=20 mm · AB와 직각'};
+for(const id of ['centers','vertex'])el(id).onchange=()=>{angleRecord='';el('angleMarks').replaceChildren();el('angleOut').textContent='설정이 바뀌었습니다.'};
+el('angleRun').onclick=()=>{
+  const c=el('centers').value,v=el('vertex').value,layer=el('angleMarks');if(!c||!v)return;
+  layer.replaceChildren();
+  if(c!=='X와 Y'){el('angleOut').textContent='먼저 꼭짓점 O에서 같은 거리인 두 점을 중심으로 잡으세요.';return}
+  shape(layer,'path',{d:'M45 145 A80 80 0 0 1 125 65 M45 145 A80 80 0 0 0 125 65',class:'aux'});
+  shape(layer,'circle',{cx:125,cy:65,r:3,class:'dot'});shape(layer,'text',{x:129,y:63}).textContent='T';
+  const start={O:[45,145],X:[125,145],Y:[45,65]}[v];shape(layer,'line',{x1:start[0],y1:start[1],x2:125,y2:65,class:'draw'});
+  angleRecord=c+'에서 원호 → '+v+'와 T 연결';el('angleOut').textContent=angleRecord+(v==='O'?' · 45°와 45°':' · 직각의 꼭짓점을 다시 확인하세요.');
+};
+function rectSketch(shift){const layer=el('outline');layer.replaceChildren();shape(layer,'line',{x1:8,y1:101,x2:248,y2:101,class:'aux'});shape(layer,'rect',{x:20,y:41,width:120,height:60,class:'aux'});shape(layer,'text',{x:16,y:123}).textContent='O';if(shift!==null){shape(layer,'rect',{x:20+shift*3,y:41,width:120,height:60,class:'draw'});shape(layer,'text',{x:24+shift*3,y:96}).textContent='P'}}
+rectSketch(null);
+el('makeOutline').onclick=()=>{const i=el('offset').selectedIndex;if(!i)return;const shift=i===1?0:10;outlines.add(shift);rectSketch(shift);el('shapeOut').textContent='P의 위치 오른쪽 '+shift+' mm · 폭 40 mm · 높이 20 mm'};
+function observationAnswers(){return [['반지름과 교점',[15,20,25].map(r=>r+' mm: '+hist.get(r)+'개').join(' / ')],['선분·각 작도','AM=MB=20 mm / '+angleRecord],['표찰 비교','O에서 0 mm와 오른쪽 10 mm, 두 윤곽 모두 40×20 mm']]}
+function ready(){const missing=hist.size!==3||!joined?'세 반지름과 수직이등분선':!angleRecord?'각의 원호와 연결선':outlines.size!==2?'표찰의 두 시작점':'';if(missing)status.textContent=missing+'을 먼저 시험하세요.';return !missing}
+
+const filled=document.getElementById('filled');
+document.getElementById('print').onclick=()=>{document.body.classList.remove('filled-mode');window.print()};
+document.getElementById('printFilled').onclick=()=>{
+  const form=document.getElementById('answer-form');
+  if(!form.reportValidity() || !ready())return;
+  filled.querySelector('p').textContent=['cls','num','student'].map(name=>form.elements.namedItem(name).value.trim()).join(' · ');
+  const list=filled.querySelector('dl');list.replaceChildren();
+  for(const [name,values] of observationAnswers()){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=values;list.append(dt,dd)}
+  for(const input of form.querySelectorAll('textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+    const label=document.createElement('dt'), answer=document.createElement('dd');
+    label.textContent=input.dataset.label;answer.textContent=input.value.trim();list.append(label,answer);
+  }
+  document.body.classList.add('filled-mode');window.print();
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('filled-mode'));
+const form=document.getElementById('answer-form');
+const status=document.getElementById('status');
+form.oninput=e=>{e.target.setCustomValidity('');status.textContent=''};
+let previousContent='', id='';
+form.onsubmit=e=>{
+  e.preventDefault();
+  for(const input of form.querySelectorAll('input,textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+  }
+  if(!ready())return;
+  const value=key=>form.elements.namedItem(key).value.trim();
+  const answer={type:'practice-answer-v1',tool:form.dataset.tool,cls:value('cls'),num:value('num'),name:value('student'),task:form.dataset.task,
+    answers:[...observationAnswers().map(row=>row.join(' · ')),...Array.from(form.querySelectorAll('textarea'),input=>input.dataset.label+' · '+input.value.trim())]};
+  const content=JSON.stringify(answer);
+  if(content!==previousContent){id=crypto.randomUUID();previousContent=content}
+  answer.id=id;
+  const href=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=href;link.download=[answer.tool,answer.cls,answer.num,answer.name].join('_').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_')+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),2000);
+  status.textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+};
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
