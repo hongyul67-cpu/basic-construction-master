@@ -31,7 +31,7 @@ window.addEventListener("hashchange",choose);choose();
 const source=new URLSearchParams(location.search);
 document.querySelectorAll('main a[href^="https://hongyul67-cpu.github.io/"]').forEach(a=>{
  const url=new URL(a.href);
- for(const name of ["rc","class","cls","fix","fixOrder"])if(source.has(name))url.searchParams.set(name,source.get(name));
+ for(const name of ["rc","sec","cls","fixcls","max","grade","dept","name","tool","fix"])if(source.has(name))url.searchParams.set(name,source.get(name));
  a.href=url.href;
 });
 })();
