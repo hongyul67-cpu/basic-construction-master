@@ -288,7 +288,7 @@
 <script src="https://hongyul67-cpu.github.io/links/arcade.js"></script>
 <!-- 그림 — 그리는 도구(fig.js)는 links 의 공용 파일, 그림 모음(figs.js)은 이 저장소 것. lesson.js 보다 먼저 -->
 <script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
-<script src="figs.js"></script>
+<script src="figs.js?v=bc1216"></script>
 <script>
 (function(){
 "use strict";
@@ -355,7 +355,7 @@ CONS.bisect=(()=>{
   const I=cci(A,R,B,R), C=I[0][1]<I[1][1]?I[0]:I[1], D=I[0][1]<I[1][1]?I[1]:I[0];
   const M=mid(A,B);
   return {name:"선분의 수직 2등분", short:"선분 2등분",
-    why:"<b>왜 되나?</b> A와 B에서 <b>같은 반지름</b>으로 그렸으니 교점 C·D는 A에서도 B에서도 거리가 같습니다. 그런 점들만 모아 놓은 선이 곧 <b>수직 이등분선</b>입니다. 반지름은 반드시 <b>선분 길이의 절반보다 크게</b> 잡아야 원호가 만납니다.",
+    why:"<b>왜 되나?</b> A와 B에서 <b>같은 반지름</b>으로 그렸으니 교점 C·D는 A에서도 B에서도 거리가 같습니다. 그런 점들만 모아 놓은 선이 곧 <b>수직 이등분선</b>입니다. 교점이 두 개가 되려면 반지름을 <b>선분 길이의 절반보다 크게</b> 잡아야 합니다. 절반이면 중점 한 곳에서만 닿습니다.",
     pts:{A,B,C,D,M},
     steps:[
       {t:"주어진 <b>선분 AB</b>입니다. 자로 재지 않고 정확히 반으로 나눠 봅시다.",
@@ -405,11 +405,11 @@ CONS.divide=(()=>{
     why:"<b>왜 되나?</b> 평행선은 두 직선을 <b>같은 비로</b> 자릅니다(평행선 비례). 그래서 보조선 AC를 똑같은 간격으로 나눈 뒤 평행선을 내리면 AB도 똑같은 간격으로 나뉩니다. 자로 <b>÷5 계산을 하지 않아도</b> 됩니다.",
     pts,
     steps:[
-      {t:"주어진 <b>선분 AB</b>를 <b>5등분</b>해 봅시다. 길이를 5로 나누면 소수가 나와 정확히 못 잽니다.",
+      {t:"주어진 <b>선분 AB</b>를 <b>5등분</b>해 봅시다. 길이를 눈금으로 재거나 나눗셈을 하지 않고 다섯 구간을 만들어 봅시다.",
        d:[L(A,B,"given"),Pt(A,"A","given"),Pt(B,"B","given")]},
-      {t:"점 A에서 <b>아무 각도로 보조 직선</b>을 하나 긋습니다. 각도는 상관없습니다.",
+      {t:"점 A에서 <b>AB와 한 직선 위에 놓이지 않는 보조 반직선</b>을 긋습니다.",
        d:[L(A,ray,"aux")]},
-      {t:"보조선 위에 <b>같은 간격</b>으로 5개의 점을 찍습니다(디바이더). 간격의 길이도 아무거나 됩니다.",
+      {t:"보조선 위에 <b>같은 간격</b>으로 5개의 점을 찍습니다(디바이더). A에서 첫 점까지도 같은 간격으로 잡습니다.",
        d:Ps.map((p,i)=>Pt(p,"P"+(i+1))).concat([L(A,ray,"aux")])},
       {t:"<b>마지막 점 P5(=C)와 B</b>를 잇습니다.",
        d:[L(C,B,"act")]},
@@ -432,9 +432,9 @@ CONS.angle=(()=>{
       {t:"<b>꼭짓점 O</b>에 컴퍼스를 꽂고 원호를 그려 두 변과 만나는 점 <b>C, D</b>를 찾습니다.",
        d:[A_(arcSpan(O,R,C,D,0.25),"act"),Pt(C,"C"),Pt(D,"D")], ask:"O", cands:["O","C","D"],
        qt:"각을 <b>2등분</b>하려 합니다. 가장 먼저 <b>두 변과 만나는 원호</b>를 그리려면 컴퍼스 바늘을 어디에 꽂을까요?"},
-      {t:"<b>점 C</b>에서 적당한 반지름으로 원호를 그립니다.",
+      {t:"<b>점 C</b>에서 CD의 절반보다 큰 반지름으로 원호를 그립니다.",
        d:[A_(arcSpan(C,R2,E,E,0.5),"act")]},
-      {t:"<b>점 D</b>에서 <b>같은 반지름</b>으로 원호를 그려 만나는 점이 <b>E</b>입니다.",
+      {t:"<b>점 D</b>에서 <b>같은 반지름</b>으로 원호를 그립니다. 두 교점 중 O에서 더 먼 쪽을 <b>E</b>로 잡습니다.",
        d:[A_(arcSpan(D,R2,E,E,0.5),"act"),Pt(E,"E")], ask:"D", cands:["O","C","D","E"],
        qt:"한쪽 변 위의 점에서 원호를 그렸습니다. <b>교점을 만들 나머지 원호</b>의 중심으로 삼을 점은?"},
       {t:"<b>O와 E를 이으면</b> 각의 <b>2등분선</b>입니다.",
@@ -448,10 +448,10 @@ CONS.trisect=(()=>{
   const C=ptAt(O,R,0), D=ptAt(O,R,-Math.PI/2);
   const E=ptAt(O,R,-Math.PI/3), F=ptAt(O,R,-Math.PI/6);
   return {name:"직각의 3등분", short:"직각 3등분",
-    why:"<b>왜 되나?</b> 원 위에서 <b>반지름과 같은 길이의 현</b>은 항상 중심각 <b>60°</b>를 만듭니다(정삼각형). 그래서 C에서 반지름만큼 재면 60°, D에서 재면 30° 자리가 나와 90°가 <b>30°씩 셋</b>으로 나뉩니다. 일반각은 자·컴퍼스로 3등분할 수 없지만 <b>직각은 됩니다.</b>",
+    why:"<b>왜 되나?</b> 원 위에서 <b>반지름과 같은 길이의 현</b>은 항상 중심각 <b>60°</b>를 만듭니다(정삼각형). 그래서 C에서 반지름만큼 재면 60°, D에서 재면 30° 자리가 나와 90°가 <b>30°씩 셋</b>으로 나뉩니다. 눈금 없는 자와 컴퍼스로 모든 각을 3등분하는 공통 작도법은 없지만, <b>직각과 45°</b> 등은 가능합니다.",
     pts:{O,C,D,E,F},
     steps:[
-      {t:"주어진 <b>직각 ∠AOB</b>입니다. 30°씩 셋으로 나눠 봅시다.",
+      {t:"주어진 <b>직각</b>의 꼭짓점은 O입니다. 30°씩 셋으로 나눠 봅시다.",
        d:[L(O,eA,"given"),L(O,eB,"given"),Pt(O,"O","given")]},
       {t:"<b>점 O</b>에서 임의의 반지름으로 원호를 그려 두 변과 만나는 <b>C, D</b>를 찾습니다.",
        d:[A_(arcSpan(O,R,C,D,0.2),"act"),Pt(C,"C"),Pt(D,"D")], ask:"O", cands:["O","C","D"],
@@ -513,10 +513,10 @@ CONS.pentagon=(()=>{
        qt:"먼저 <b>반지름 AO의 한가운데</b>를 잡아야 합니다. 어느 점일까요?"},
       {t:"<b>점 D</b>에 컴퍼스를 꽂고 <b>DC</b>를 반지름으로 원호를 그려, 반지름 <b>OB</b>와 만나는 점 <b>E</b>를 구합니다.",
        d:[A_(arcSpan(D,rDC,C,E,0.12),"act"),Pt(E,"E","act")], ask:"D", cands:["D","O","C"],
-       qt:"<b>DC</b>를 반지름으로 원호를 그리려면 컴퍼스를 어디에 꽂을까요?"},
-      {t:"<b>점 C</b>에 꽂고 <b>CE</b>를 반지름으로 원호를 그려 원과 만나는 점 <b>F</b>를 구하면, <b>선분 CF가 한 변</b>입니다.",
+       qt:"앞에서 구한 <b>AO의 중점</b>을 중심으로 C를 지나는 원호를 그립니다. 컴퍼스 바늘을 놓을 점은?"},
+      {t:"<b>점 C</b>에 꽂고 <b>CE</b>를 반지름으로 원호를 그려 원의 오른쪽 위에서 만나는 점 <b>F</b>를 구하면, <b>선분 CF가 한 변</b>입니다.",
        d:[L(C,E,"aux"),A_(arcSpan(C,side,E,F,0.12),"act"),Pt(F,"F","act")], ask:"C", cands:["C","E","O"],
-       qt:"<b>CE</b>를 반지름으로 원호를 그리려면 컴퍼스를 어디에 꽂을까요?"},
+       qt:"E를 지나고 주어진 원의 오른쪽 위에서 F를 정하는 원호를 그립니다. <b>원과 세로 반지름이 만나는 점</b>을 중심으로 삼으려면 어디에 바늘을 꽂을까요?"},
       {t:"컴퍼스를 <b>CF 길이 그대로</b> 두고 원둘레를 차례로 찍어 다섯 점을 만든 뒤 이으면 <b>정오각형</b>입니다.",
        d:V.map((q,i)=>L(q,V[(i+1)%5],"res"))}
     ]};
@@ -563,7 +563,7 @@ CONS.ellipse=(()=>{
       {t:"O를 중심으로 <b>장축을 지름으로 하는 큰 원</b>과 <b>단축을 지름으로 하는 작은 원</b>을 그립니다.",
        d:[C_(O,a,"act"),C_(O,b,"act")], ask:"O", cands:["O","A2","B1"],
        qt:"동심원법으로 타원을 그리려 합니다. <b>큰 원과 작은 원</b>을 그릴 때 컴퍼스 바늘을 어디에 꽂을까요?"},
-      {t:"두 원의 <b>원주를 12등분</b>하고, 중심에서 등분점으로 선을 그어 둡니다.",
+      {t:"같은 시작 방향에서 두 원의 <b>원주를 12등분</b>하고, 중심에서 등분점으로 선을 그어 둡니다.",
        d:big.map((p,i)=>L(O,p,"aux")).concat(big.map(p=>Pt(p,""))).concat(sml.map(p=>Pt(p,"")))},
       {t:"<b>큰 원의 등분점에서는 세로선</b>, <b>작은 원의 등분점에서는 가로선</b>을 그어 만나는 점을 찍습니다.",
        d:big.map((p,i)=>L(p,[p[0],pts[i][1]],"aux"))
@@ -748,20 +748,13 @@ function qOrder(){
   const idx=1+rnd(C.steps.length-1);
   const strip=s=>s.replace(/<[^>]+>/g,"");
   /* 오답을 아무 작도에서나 뽑으면, 발문에 나온 작도 이름과 같은 문장만 고르면 그림을 안 봐도 맞는다.
-     그래서 오답 2개는 '같은 작도의 다른 단계'에서 먼저 뽑는다 — 그림을 봐야 순서를 알 수 있다. */
+     그래서 오답 3개는 '같은 작도의 다른 단계'에서 먼저 뽑는다 — 그림을 봐야 순서를 알 수 있다. */
   const answer=strip(C.steps[idx].t);
-  const wrongs=[];
-  const sameSteps=shuffle(C.steps.map(s2=>strip(s2.t)).filter(t=>t!==answer));
-  for(const t of sameSteps){ if(wrongs.length>=2) break; if(!wrongs.includes(t)) wrongs.push(t); }
-  let guard=0;
-  while(wrongs.length<3 && guard++<400){
-    const k2=pick(KEYS), s2=pick(CONS[k2].steps);
-    const t=strip(s2.t);
-    if(t!==answer && !wrongs.includes(t)) wrongs.push(t);
-  }
+  const wrongs=shuffle(C.steps.map(step=>strip(step.t)).filter(t=>t!==answer)).slice(0,3);
   const opts=shuffle([answer,...wrongs]);
   return {kind:"text", key, upto:idx-1, opts, answer:opts.indexOf(answer),
-    prompt:"<b>"+C.name+"</b> 작도를 여기까지 했습니다.<br><b>바로 다음에 할 일</b>은?",
+    prompt:"<b>"+C.name+"</b> · 배우기에서 보여 준 순서로 진행합니다. "+(idx===1?({bisect:"왼쪽 끝부터 시작합니다.",hexagon:"오른쪽 끝부터 시작합니다.",circum:"A와 B를 먼저 사용합니다."}[key]||""):"")+
+      (idx===2&&["perp","angle","trisect"].includes(key)?"두 교점 중 "+(key==="perp"?"왼쪽":"오른쪽")+" 점을 먼저 사용합니다.":"")+"<br><b>그림 바로 다음에 할 일</b>은?",
     explain:"다음 단계는 "+C.steps[idx].t+"<br>"+C.why};
 }
 // ③ 무슨 작도인가 — 완성된 그림 보고 이름 고르기
@@ -776,15 +769,15 @@ function qName(){
 // ④ 개념 (원리)
 function qConcept(){
   const Q=[
-    {p:"선분의 <b>수직 이등분선</b>을 작도할 때, 컴퍼스 반지름을 어떻게 잡아야 하는가?",
-     o:["선분 길이의 절반보다 크게","선분 길이의 절반보다 작게","선분 길이와 똑같이","아무 값이나 상관없다"],a:0,
-     e:"절반보다 작으면 두 원호가 <b>만나지 않아</b> 교점이 생기지 않습니다. 절반보다 크기만 하면 값은 자유입니다."},
+    {p:"선분의 두 끝점을 중심으로 같은 반지름의 원을 그린다. 수직 이등분선에 필요한 <b>두 교점</b>을 얻는 조건은?",
+     o:["선분 길이의 절반보다 크게","선분 길이의 절반보다 작게","선분 길이의 절반과 같게","아무 값이나 상관없다"],a:0,
+     e:"절반보다 작으면 두 원호가 <b>만나지 않아</b> 교점이 생기지 않습니다. 정확히 절반이면 중점 한 곳에서만 닿습니다. 두 교점을 얻으려면 절반보다 커야 합니다."},
     {p:"수직 이등분선 위의 점이 가지는 성질은?",
      o:["선분의 두 끝점에서 거리가 같다","선분의 한쪽 끝점에서만 가깝다","항상 선분의 중점이다","선분과 평행하다"],a:0,
      e:"두 끝점에서 <b>거리가 같은 점들의 모임</b>이 수직 이등분선입니다. 그래서 세 점을 지나는 원의 중심도 이 방법으로 찾습니다."},
-    {p:"자와 컴퍼스만으로 <b>3등분할 수 없는</b> 것은?",
+    {p:"눈금 없는 자와 컴퍼스로 <b>항상 정확하게 3등분하는 작도법이 없는</b> 대상은?",
      o:["임의의 각","직각","선분","직각의 절반(45°)"],a:0,
-     e:"<b>임의의 각의 3등분은 불가능</b>합니다. 다만 <b>직각</b>은 반지름과 같은 현이 60°를 만드는 성질로 30°씩 나눌 수 있고, <b>선분</b>은 평행선 비례로 몇 등분이든 가능합니다."},
+     e:"<b>모든 각에 적용되는 3등분 작도법은 없습니다.</b> 45°는 30°를 이등분해 만든 15°를 이용하면 됩니다. 다만 <b>직각</b>은 반지름과 같은 현이 60°를 만드는 성질로 30°씩 나눌 수 있고, <b>선분</b>은 평행선 비례로 몇 등분이든 가능합니다."},
     {p:"원 위에서 <b>반지름과 같은 길이의 현</b>이 만드는 중심각은?",
      o:["60°","30°","45°","90°"],a:0,
      e:"반지름 두 개와 현이 <b>정삼각형</b>을 이루므로 <b>60°</b>. 이 성질이 정육각형 작도와 직각 3등분의 근거입니다."},
@@ -793,19 +786,19 @@ function qConcept(){
      e:"<b>한 변 = 반지름</b>. 그래서 컴퍼스를 반지름 그대로 두고 원둘레를 여섯 번 찍으면 정육각형이 됩니다(육각 볼트머리 작도)."},
     {p:"선분을 <b>5등분</b>할 때 보조선을 쓰는 이유는?",
      o:["평행선이 두 직선을 같은 비로 자르는 성질을 이용하려고","보조선이 더 길어서","각도를 재기 편해서","컴퍼스를 쓰지 않으려고"],a:0,
-     e:"<b>평행선 비례</b>입니다. 보조선의 등분 간격은 아무 값이나 되고, 보조선의 각도도 상관없습니다."},
-    {p:"세 점을 지나는 원의 <b>중심</b>을 찾는 방법은?",
+     e:"<b>평행선 비례</b>입니다. AB와 겹치지 않는 보조 반직선을 그리고 A부터 같은 간격으로 다섯 번 옮겨 찍습니다."},
+    {p:"한 직선 위에 있지 않은 서로 다른 세 점을 지나는 원의 <b>중심</b>을 항상 찾을 수 있는 방법은?",
      o:["두 선분의 수직 이등분선의 교점","세 점을 이은 삼각형의 무게중심","가장 긴 변의 중점","세 각의 이등분선의 교점"],a:0,
      e:"중심은 세 점에서 <b>거리가 같은 점</b>이므로 두 수직 이등분선의 교점입니다. (세 각의 이등분선 교점은 <b>내접원</b>의 중심)"},
-    {p:"동심원법으로 <b>타원</b>을 그릴 때 큰 원과 작은 원의 지름은?",
+    {p:"장축이 가로인 <b>타원</b>을 동심원법으로 그릴 때 큰 원과 작은 원의 지름은?",
      o:["큰 원 = 장축, 작은 원 = 단축","큰 원 = 단축, 작은 원 = 장축","둘 다 장축","둘 다 단축"],a:0,
      e:"큰 원의 등분점에서 <b>세로선</b>, 작은 원의 등분점에서 <b>가로선</b>을 그어 만난 점들이 타원 위의 점입니다."},
-    {p:"각의 2등분 작도에서 <b>두 원호의 반지름</b>은?",
+    {p:"각의 두 변에 꼭짓점에서 같은 거리인 C, D를 잡았다. C와 D를 중심으로 원호를 그려 이등분선 위에 교점을 만들 때 <b>두 반지름의 관계</b>는?",
      o:["서로 같아야 한다","서로 달라야 한다","한쪽이 두 배여야 한다","각의 크기에 따라 정해진다"],a:0,
-     e:"두 변 위의 점에서 <b>같은 반지름</b>으로 그려야 교점이 각의 정중앙에 생깁니다. 반지름 값 자체는 자유입니다."},
-    {p:"작도에서 사용한 <b>보조선</b>은 도면에서 어떻게 하는가?",
-     o:["가는 선으로 남겨 두거나 지운다","굵은 실선으로 강조한다","외형선과 같게 그린다","2점 쇄선으로 바꾼다"],a:0,
-     e:"보조선은 결과를 얻기 위한 과정이므로 <b>가는 선</b>으로 얇게 남기고, 결과 도형만 <b>굵은 실선(외형선)</b>으로 그립니다."}
+     e:"두 변 위의 점에서 <b>같은 반지름</b>으로 그려야 교점이 각의 정중앙에 생깁니다. 교점이 두 개가 되도록 CD 길이의 절반보다 크게 잡고, 꼭짓점에서 더 먼 교점을 사용합니다."},
+    {p:"이 수업의 활동지에 작도 과정을 보여 줄 때 <b>보조선</b>은 어떻게 표시하는가?",
+     o:["가는 선으로 남겨 둔다","굵은 실선으로 강조한다","외형선과 같게 그린다","2점 쇄선으로 바꾼다"],a:0,
+     e:"보조선은 결과를 얻기 위한 과정이므로 <b>가는 선</b>으로 얇게 남기고, 결과 도형은 뚜렷하게 구분합니다. 실제 제출 도면은 과제의 선 표시 지침을 따릅니다."}
   ];
   const q=pick(Q); const idx=q.o.map((t,i)=>i); shuffle(idx);
   return {kind:"text", key:pick(KEYS), upto:0, opts:idx.map(i=>q.o[i]), answer:idx.indexOf(q.a),
@@ -843,7 +836,7 @@ function renderQ(){
   qToast.innerHTML=q.kind==="canvas"?"그림에서 <b>파란 점</b>을 눌러 고르세요."
                                     :"보기를 고른 뒤 <b>제출</b>을 누르세요.";
   el("qRound").textContent=quiz.round; el("qTotal").textContent=quiz.total;
-  el("qScore").textContent=quiz.score; el("qCombo").textContent="연속 "+quiz.combo;
+  el("qScore").textContent=quiz.type==="exam"?"—":quiz.score; el("qCombo").textContent=quiz.type==="exam"?"채점은 마지막에":"연속 "+quiz.combo;
 }
 qCv.addEventListener("click",e=>{
   if(!quiz||!quiz.q||quiz.q.kind!=="canvas"||quiz.answered) return;
@@ -862,15 +855,15 @@ function submitQ(){
   if(q.kind==="canvas"){
     const mark={}; mark[q.answer]="o"; if(!ok) mark[quiz.sel]="x";
     drawCons(qCv,q.key,q.upto,{cands:q.cands,picked:quiz.sel,mark});
-    ok?fxRight(qCv):fxWrong(qCv);
+    if(!EXAM_MASK) ok?fxRight(qCv):fxWrong(qCv);
   }else{
     const btns=qChoices.querySelectorAll(".choice");
     btns.forEach((b,i)=>{ b.disabled=true; b.classList.remove("sel");
       if(i===q.answer) b.classList.add("correct"); else if(i===quiz.sel) b.classList.add("wrong"); });
-    ok?fxRight(btns[quiz.sel]):fxWrong(btns[quiz.sel]);
+    if(!EXAM_MASK) ok?fxRight(btns[quiz.sel]):fxWrong(btns[quiz.sel]);
     if(!q.noPic) drawCons(qCv,q.key,q.kind==="text"&&q.upto<CONS[q.key].steps.length-1?q.upto+1:q.upto,{});
   }
-  el("qScore").textContent=quiz.score; el("qCombo").textContent="연속 "+quiz.combo;
+  el("qScore").textContent=quiz.type==="exam"?"—":quiz.score; el("qCombo").textContent=quiz.type==="exam"?"채점은 마지막에":"연속 "+quiz.combo;
   qToast.className="toast "+(ok?"ok":"no");
   qToast.textContent=ok?(quiz.combo>=3?"정답! "+quiz.combo+"연속 🔥":"정답이에요!")
                        :"아쉬워요. 정답은 "+(q.kind==="canvas"?q.answer+" 점":"①②③④"[q.answer]+"번")+"입니다.";
@@ -917,7 +910,7 @@ function examMaskNow(q, sel, ok, shot, explainHtml, opts){
     if(!quiz.rev) quiz.rev=[];
     const ok=quiz.score>before;
     let shot=null;
-    try{ const cv=examCv(); if(cv) shot=cv.toDataURL("image/png"); }catch(e){}
+    try{ const cv=examCv(); if(cv && !q.noPic) shot=cv.toDataURL("image/png"); }catch(e){}
     examMaskNow(q, sel, ok, shot, qExplain.innerHTML, opts);
   };
   if(typeof btnSubmit!=="undefined" && btnSubmit) btnSubmit.onclick=submitQ;
@@ -1011,6 +1004,7 @@ const MODE_LABEL={compass:"기본 도법 — 컴퍼스 놓기", order:"기본 �
 const MODE_EXTRA={compass:["작도 순서 이해"], order:["작도 절차 추론"], name:["기본 도법 구분"], exam:["기본 도법 종합 이해"]};
 function finish(){
   const pct=Math.round(quiz.score/quiz.total*100), sec=Math.round((Date.now()-quiz.started)/1000);
+  if(quiz.type==="exam"){el("qScore").textContent=quiz.score;el("qCombo").textContent="최고 "+quiz.best+"연속";}
   if(window.RankKit) RankKit.award(pct);   /* 랭킹전 RP 정산 */
   qCv.parentElement.classList.add("hidden"); qHint.classList.add("hidden"); qChoices.innerHTML="";
   qPrompt.innerHTML="🎉 <b>"+quiz.total+"문제 완료!</b>";
@@ -1019,7 +1013,7 @@ function finish(){
   qExplain.classList.remove("hidden");
   qExplain.innerHTML= pct>=80?"훌륭합니다! 원호의 교점으로 정확한 점을 찾는 원리를 이해했습니다."
     : pct>=60?"좋아요. <b>📖 배우기</b>에서 <b>▶ 자동으로 그리기</b>로 한 번씩 더 돌려 보세요."
-    : "<b>📖 배우기</b>로 돌아가 9가지를 단계별로 한 번씩만 넘겨 보세요. ‘같은 반지름으로 두 번 그린다’가 거의 모든 작도의 공통 열쇠입니다.";
+    : "<b>📖 배우기</b>로 돌아가 9가지를 단계별로 한 번씩만 넘겨 보세요. 원호의 교점, 평행선의 비례, 대응하는 등분점을 구분해 보세요.";
   btnSubmit.classList.add("hidden"); btnNext.classList.add("hidden");
   fxBanner({icon:pct>=80?"🏆":"💪", title:pct+"점!",
             sub:quiz.score+" / "+quiz.total+" 정답 · "+sec+"초", stars:fxStars(quiz.total-quiz.score)});
@@ -1098,7 +1092,7 @@ span.gi-veil{display:inline-block}
 #bp-in:has(.bp-bl:not(.on)) .gi-qlock,#bp-zin:has(.bp-bl:not(.on)) .gi-qlock{display:inline-block}
 .ps-root .gi-qlock{display:none!important}
 </style>
-<script src="lesson.js"></script>
+<script src="lesson.js?v=bc1216"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script>
 (function(){

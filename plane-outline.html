@@ -80,13 +80,15 @@ el('angleRun').onclick=()=>{
   shape(layer,'path',{d:'M45 145 A80 80 0 0 1 125 65 M45 145 A80 80 0 0 0 125 65',class:'aux'});
   shape(layer,'circle',{cx:125,cy:65,r:3,class:'dot'});shape(layer,'text',{x:129,y:63}).textContent='T';
   const start={O:[45,145],X:[125,145],Y:[45,65]}[v];shape(layer,'line',{x1:start[0],y1:start[1],x2:125,y2:65,class:'draw'});
-  angleRecord=c+'에서 원호 → '+v+'와 T 연결';el('angleOut').textContent=angleRecord+(v==='O'?' · 45°와 45°':' · 직각의 꼭짓점을 다시 확인하세요.');
+  const trial=c+'에서 원호 → '+v+'와 T 연결';
+  angleRecord=v==='O'?trial+' · 45°와 45°':'';
+  el('angleOut').textContent=angleRecord||trial+' · 직각의 꼭짓점을 다시 확인하세요.';
 };
 function rectSketch(shift){const layer=el('outline');layer.replaceChildren();shape(layer,'line',{x1:8,y1:101,x2:248,y2:101,class:'aux'});shape(layer,'rect',{x:20,y:41,width:120,height:60,class:'aux'});shape(layer,'text',{x:16,y:123}).textContent='O';if(shift!==null){shape(layer,'rect',{x:20+shift*3,y:41,width:120,height:60,class:'draw'});shape(layer,'text',{x:24+shift*3,y:96}).textContent='P'}}
 rectSketch(null);
 el('makeOutline').onclick=()=>{const i=el('offset').selectedIndex;if(!i)return;const shift=i===1?0:10;outlines.add(shift);rectSketch(shift);el('shapeOut').textContent='P의 위치 오른쪽 '+shift+' mm · 폭 40 mm · 높이 20 mm'};
 function observationAnswers(){return [['반지름과 교점',[15,20,25].map(r=>r+' mm: '+hist.get(r)+'개').join(' / ')],['선분·각 작도','AM=MB=20 mm / '+angleRecord],['표찰 비교','O에서 0 mm와 오른쪽 10 mm, 두 윤곽 모두 40×20 mm']]}
-function ready(){const missing=hist.size!==3||!joined?'세 반지름과 수직이등분선':!angleRecord?'각의 원호와 연결선':outlines.size!==2?'표찰의 두 시작점':'';if(missing)status.textContent=missing+'을 먼저 시험하세요.';return !missing}
+function ready(){const missing=hist.size!==3||!joined?'세 반지름과 수직이등분선':!angleRecord?'각의 두 원호와 올바른 이등분선':outlines.size!==2?'표찰의 두 시작점':'';if(missing)status.textContent=missing+'을 먼저 시험하세요.';return !missing}
 
 const filled=document.getElementById('filled');
 document.getElementById('print').onclick=()=>{document.body.classList.remove('filled-mode');window.print()};
